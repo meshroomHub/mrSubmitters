@@ -102,9 +102,9 @@ CPU_CONFIGS = {
 GPU_CONFIGS = {
     "LEVELS": {
         "NONE": f"{GLOBAL_KEY}",
-        "NORMAL": f"{GLOBAL_KEY},cuda8G",
-        "INTENSIVE": f"{GLOBAL_KEY},cuda16G",
-        "EXTREME": "frapcvr6003"
+        "NORMAL": f"{GLOBAL_KEY},@.gpumemfree>6",
+        "INTENSIVE": f"{GLOBAL_KEY},@.gpumemfree>14",
+        "EXTREME": "@.gpumemfree>40"
     },
     "RAM": {
         "NONE": "",
