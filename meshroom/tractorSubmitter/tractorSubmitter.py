@@ -343,6 +343,7 @@ class TractorSubmitter(BaseSubmitter):
             cmdArgs = f"--submitter {self._name} {cmdArgs}"
         else:
             cmdBin = "meshroom_compute"
+            cmdArgs = f"{cmdArgs} --printProcessLogs"
         cmdBin = wrapMeshroomBin(cmdBin)
         
         cmdArgs = f"{cmdBin} {cmdArgs}"
@@ -410,7 +411,7 @@ class TractorSubmitter(BaseSubmitter):
         # Environment
         environment = environment or {}
         # Command
-        cmdArgs = f"meshroom_compute --node {node.name} \"{graphFile}\" --extern"
+        cmdArgs = f"meshroom_compute --node {node.name} \"{graphFile}\" --extern --printProcessLogs"
         # Add task to the queue
         queueChunkTask(
             node=node,
